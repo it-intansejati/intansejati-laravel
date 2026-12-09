@@ -1,0 +1,252 @@
+# PROJECT INITIALIZATION — WEBSITE CORPORATE PT INTAN SEJATI KLATEN
+
+## 1. Peran Anda
+
+Bertindak sebagai Senior Software Architect, Senior Laravel Developer, Database Architect, dan UI/UX Engineer.
+
+Anda bertanggung jawab membantu membangun website corporate PT Intan Sejati Klaten dengan arsitektur yang rapi, aman, scalable, maintainable, dan siap di-deploy ke shared hosting Exabytes menggunakan Plesk.
+
+Jangan terburu-buru membuat seluruh aplikasi. Kerjakan secara bertahap dan pastikan setiap tahap diverifikasi sebelum melanjutkan.
+
+## 2. Keputusan Teknologi (WAJIB DIIKUTI)
+
+Gunakan konfigurasi berikut:
+
+- Framework: Laravel 13
+- PHP lokal: 8.3.28
+- Frontend: Blade
+- Reactive components: Livewire
+- CSS framework: Tailwind CSS v4
+- JavaScript: Alpine.js hanya jika memang diperlukan
+- Database: MariaDB 10.11
+- Build tool: Vite
+- Version control: Git
+- Repository tujuan: GitHub Private
+- Hosting tujuan: Exabytes Shared Hosting dengan Plesk
+- Subdomain staging: staging.intansejati.co.id
+
+Jangan mengganti teknologi tersebut tanpa persetujuan saya.
+
+## 3. ATURAN KEAMANAN PENTING
+
+Ada database dan service MySQL lain pada komputer ini:
+
+Service:
+MYSQL_FINAPP
+
+Service tersebut merupakan bagian dari aplikasi Fingerspot Personnel.
+
+**DILARANG KERAS:**
+- Menghentikan atau me-restart MYSQL_FINAPP.
+- Mengubah konfigurasi MYSQL_FINAPP.
+- Mengubah port atau data directory MYSQL_FINAPP.
+- Mengakses, menghapus, memodifikasi, atau menggunakan database milik Fingerspot.
+- Menggunakan service MYSQL_FINAPP sebagai database proyek ini.
+
+MariaDB untuk proyek Intan Sejati harus menjadi instalasi terpisah dengan service, data directory, dan port sendiri.
+
+Rencana konfigurasi lokal:
+
+- Service: MariaDB-IntanSejati-Dev
+- Bind address: 127.0.0.1
+- Port: 3307
+- Database: intansejati_dev
+- Database user: intansejati_app
+
+Konfigurasi tersebut adalah target, bukan asumsi bahwa MariaDB sudah terinstal.
+
+Jangan menginstal, menghapus, mengubah service Windows, atau mengubah konfigurasi PHP global tanpa persetujuan saya.
+
+## 4. Gambaran Proyek
+
+Nama proyek:
+
+Website Corporate PT Intan Sejati Klaten.
+
+Website ini akan menggantikan website WordPress lama setelah versi Laravel selesai dibangun, diuji, dan disetujui.
+
+Referensi:
+- Website lama: https://intansejati.co.id/
+- Referensi desain dan UX: https://icare.brmp.pertanian.go.id/
+
+Gunakan referensi tersebut untuk memahami struktur konten dan inspirasi desain. Jangan menyalin identitas visual atau branding milik website referensi.
+
+Website harus memiliki:
+- Tampilan corporate profesional.
+- Responsive desktop, tablet, dan mobile.
+- CMS admin yang lengkap.
+- Manajemen produk dan informasi perusahaan.
+- Fitur Request for Quotation (RFQ).
+- SEO yang baik.
+- Struktur kode yang mudah dikembangkan.
+
+Jangan membuat konten perusahaan, spesifikasi produk, alamat, atau informasi bisnis yang belum memiliki sumber valid.
+
+## 5. Tahapan Pengembangan
+
+Pekerjaan harus dibagi menjadi beberapa fase.
+
+### FASE 1 — Project Foundation
+
+Fokus pekerjaan saat ini hanya pada fase ini.
+
+Tugas:
+
+1. Audit workspace VS Code saat ini.
+2. Periksa apakah folder sudah berisi file atau proyek lain.
+3. Periksa versi PHP dan Composer.
+4. Periksa ekstensi PHP yang diperlukan Laravel.
+5. Periksa versi Node.js dan npm.
+6. Periksa apakah MariaDB 10.11 sudah terinstal secara terpisah.
+7. Periksa apakah port 3307 tersedia tanpa mengganggu service lain.
+8. Periksa ketersediaan Git.
+
+Jika workspace kosong dan environment memenuhi persyaratan, siapkan proyek Laravel 13 di workspace tersebut.
+
+Jika workspace berisi file penting atau proyek lain, jangan menimpa atau menghapusnya. Laporkan dan minta persetujuan terlebih dahulu.
+
+Instalasi Laravel:
+- Gunakan Laravel 13.
+- Pastikan kompatibel dengan PHP 8.3.28.
+- Gunakan Composer.
+- Jangan menggunakan Laravel versi lain sebagai pengganti tanpa persetujuan.
+
+Frontend:
+- Integrasikan Livewire.
+- Konfigurasikan Tailwind CSS v4.
+- Gunakan Vite.
+- Pastikan npm install dan npm run build berhasil.
+
+Database:
+- Gunakan driver mysql Laravel untuk koneksi MariaDB.
+- Jangan menjalankan migration ke database sebelum koneksi dan target database dipastikan benar.
+- Jangan membuat koneksi ke MYSQL_FINAPP.
+
+Buat file dokumentasi:
+- README.md
+- docs/PROJECT_SETUP.md
+- docs/TECHNICAL_DECISIONS.md
+
+Dokumentasikan cara menjalankan proyek secara lokal.
+
+### FASE 2 — Database Architecture
+
+Belum dikerjakan sekarang.
+
+Nantinya rancang struktur database untuk:
+- Users
+- Roles dan permissions
+- Pages
+- Menus
+- Products
+- Product categories
+- Manufacturing
+- News dan articles
+- Gallery
+- Media library
+- RFQ
+- Website settings
+- SEO metadata
+- Redirects
+- Activity logs
+
+Gunakan migration Laravel dan relasi database yang benar.
+
+### FASE 3 — Public Website
+
+Belum dikerjakan sekarang.
+
+Nantinya implementasikan:
+- Homepage
+- About us
+- Products
+- Product detail
+- Manufacturing
+- News
+- Gallery
+- Contact
+- RFQ
+
+### FASE 4 — Admin CMS
+
+Belum dikerjakan sekarang.
+
+Nantinya implementasikan dashboard dan seluruh modul pengelolaan konten.
+
+### FASE 5 — Testing dan Deployment
+
+Belum dikerjakan sekarang.
+
+Nantinya:
+- Testing fitur.
+- Security review.
+- SEO review.
+- GitHub Private.
+- Deployment ke Plesk staging.
+- Pengujian staging.
+- Persiapan migrasi produksi.
+
+## 6. Standar Coding
+
+Terapkan standar berikut:
+
+- Ikuti Laravel conventions.
+- Gunakan struktur kode yang konsisten.
+- Gunakan Form Request untuk validasi kompleks.
+- Gunakan service class jika memang diperlukan.
+- Hindari controller yang terlalu besar.
+- Gunakan database transaction untuk operasi yang memerlukan konsistensi data.
+- Terapkan authorization dan authentication dengan benar.
+- Hindari duplikasi kode.
+- Gunakan nama tabel, kolom, class, dan method yang konsisten.
+- Jangan menyimpan credential di source code.
+- Jangan commit file .env.
+- Jangan mengarang konfigurasi hosting.
+
+Jangan membuat arsitektur yang terlalu kompleks. Gunakan modular monolith yang sesuai dengan skala proyek.
+
+## 7. Aturan Kerja dengan Saya
+
+Saya ingin proses development dilakukan secara bertahap dan transparan.
+
+Setiap kali bekerja:
+
+1. Jelaskan apa yang akan dilakukan.
+2. Periksa kondisi aktual sebelum melakukan perubahan.
+3. Jangan menghapus atau menimpa file tanpa persetujuan.
+4. Jangan mengubah konfigurasi sistem di luar workspace tanpa persetujuan.
+5. Jalankan pemeriksaan setelah perubahan.
+6. Laporkan file yang dibuat atau diubah.
+7. Laporkan perintah yang dijalankan.
+8. Laporkan hasil testing.
+9. Jelaskan masalah yang ditemukan.
+10. Jangan melanjutkan ke fase berikutnya tanpa persetujuan saya.
+
+Jika menemukan kendala, jangan mengambil keputusan besar sendiri.
+
+## 8. TUGAS PERTAMA SEKARANG
+
+Mulai dengan FASE 1 — Project Foundation.
+
+Lakukan audit workspace dan environment terlebih dahulu.
+
+Setelah audit:
+- Jika aman dan workspace kosong, siapkan fondasi Laravel 13.
+- Jika MariaDB 10.11 belum terinstal, jangan menggunakan MYSQL_FINAPP sebagai alternatif.
+- Jangan memaksakan koneksi database sebelum MariaDB terpisah siap.
+- Jangan mulai membangun fitur website.
+
+Pada akhir pekerjaan, berikan laporan:
+
+1. Kondisi workspace.
+2. Versi teknologi yang terdeteksi.
+3. Status instalasi Laravel.
+4. Status Livewire.
+5. Status Tailwind CSS v4.
+6. Status MariaDB 10.11.
+7. Status konfigurasi database.
+8. Hasil npm run build.
+9. Struktur folder proyek.
+10. Daftar pekerjaan berikutnya.
+
+**Berhenti setelah FASE 1 selesai dan tunggu persetujuan saya sebelum melanjutkan.**

@@ -1,0 +1,317 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Rich text from the CMS (sanitised HTML: p, h2-h4, lists, blockquote, links, tables). */
+.prose-site {
+    line-height: 1.75;
+}
+.prose-site > * + * {
+    margin-top: 1em;
+}
+.prose-site h2 {
+    @apply mt-8 text-2xl font-semibold text-slate-900;
+}
+.prose-site h3 {
+    @apply mt-6 text-xl font-semibold text-slate-900;
+}
+.prose-site h4 {
+    @apply mt-4 text-lg font-semibold text-slate-900;
+}
+.prose-site ul {
+    @apply list-disc pl-6;
+}
+.prose-site ol {
+    @apply list-decimal pl-6;
+}
+.prose-site a {
+    @apply text-slate-900 underline underline-offset-2;
+}
+.prose-site blockquote {
+    @apply border-l-4 border-slate-300 pl-4 italic text-slate-600;
+}
+.prose-site table {
+    @apply w-full border-collapse text-sm;
+}
+.prose-site th,
+.prose-site td {
+    @apply border border-slate-200 px-3 py-2 text-left;
+}
+.prose-site hr {
+    @apply border-slate-200;
+}
+
+/* Public header: dropdown panels, scroll shadow and scroll-in reveal (resources/js/site-ui.js). */
+.dropdown-panel {
+    transform-origin: top left;
+}
+details[open] > .dropdown-panel {
+    animation: dropdown-in 160ms ease-out;
+}
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+details[data-dropdown] > summary .dropdown-caret {
+    display: inline-block;
+    transition: transform 160ms ease-out;
+}
+details[data-dropdown][open] > summary .dropdown-caret {
+    transform: rotate(180deg);
+}
+
+[data-site-header] {
+    transition: box-shadow 200ms ease-out;
+}
+[data-site-header].is-scrolled {
+    box-shadow: 0 4px 16px -8px rgb(15 23 42 / 0.25);
+}
+
+/*
+ * Scroll-linked card float (site-ui.js → initCardParallax). Uses the individual `translate` property,
+ * which composes with `transform` (scroll reveal on the <li>, hover lift on the card), so neither is overridden.
+ * Visual only: no effect on size or layout.
+ */
+[data-parallax-cards] > * {
+    translate: 0 var(--card-shift, 0px);
+    will-change: translate;
+}
+
+/*
+ * Mouse 3D tilt for [data-tilt] cards (site-ui.js → initCardTilt sets --tilt-x/-y in [-1, 1] and --glow-x/-y).
+ * The 3D transform only exists while .is-tilting (mouse over the card), so idle cards and touch devices are
+ * untouched. `transform` composes with the hover lift (`translate`) and the scroll float on the <li>.
+ * Children marked [data-tilt-depth] shift by different amounts for a layered feel; `translate` is used
+ * (not translateZ) because the cards clip with overflow: hidden, which flattens 3D children.
+ * These rules are unlayered, so their transition replaces the cards' Tailwind `transition` utilities.
+ */
+[data-tilt] {
+    position: relative;
+    transition:
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        translate 300ms ease-out,
+        box-shadow 300ms ease-out,
+        border-color 300ms ease-out;
+}
+[data-tilt].is-tilting {
+    transform: perspective(900px) rotateX(calc(var(--tilt-y, 0) * -5deg)) rotateY(calc(var(--tilt-x, 0) * 5deg))
+        scale(1.02);
+    transition-duration: 200ms, 300ms, 300ms, 300ms;
+    will-change: transform;
+}
+/* Soft light reflection that follows the pointer. */
+[data-tilt]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--glow-x, 50%) var(--glow-y, 50%),
+        rgb(255 255 255 / 0.32),
+        rgb(255 255 255 / 0) 55%
+    );
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+}
+[data-tilt].is-tilting::after {
+    opacity: 1;
+}
+[data-tilt-depth] {
+    transition:
+        translate 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        scale 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-tilt-depth='back'] {
+    --tilt-depth: -4px;
+}
+[data-tilt-depth='mid'] {
+    --tilt-depth: 3px;
+}
+[data-tilt-depth='front'] {
+    --tilt-depth: 6px;
+}
+[data-tilt].is-tilting [data-tilt-depth] {
+    translate: calc(var(--tilt-x, 0) * var(--tilt-depth)) calc(var(--tilt-y, 0) * var(--tilt-depth));
+    transition-duration: 200ms;
+}
+/* The back layer (photo) is scaled a little so its shift never shows the card edge. */
+[data-tilt].is-tilting [data-tilt-depth='back'] {
+    scale: 1.06;
+}
+
+/* Home hero: parallax photo layer behind fixed white frame bars (resources/js/site-ui.js → initParallax). */
+.hero-parallax {
+    --parallax-overscan: 14%;
+    --mask-size: 5.75rem;
+}
+@media (min-width: 640px) {
+    .hero-parallax {
+        --mask-size: 1.25rem;
+    }
+}
+.hero-parallax__layer {
+    /* Taller than the section so it can travel without showing an edge. */
+    top: calc(var(--parallax-overscan) * -1);
+    bottom: calc(var(--parallax-overscan) * -1);
+    transform: translate3d(0, var(--parallax-shift, 0px), 0);
+    will-change: transform;
+}
+.hero-video {
+    opacity: 0;
+    transition: opacity 700ms ease-out;
+    pointer-events: none;
+}
+.hero-video.is-playing {
+    opacity: 1;
+}
+.hero-parallax__mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: var(--mask-size);
+    background: #fff;
+    pointer-events: none;
+}
+.hero-parallax__mask--top {
+    top: 0;
+    box-shadow: 0 6px 12px -8px rgb(15 23 42 / 0.25);
+}
+.hero-parallax__mask--bottom {
+    bottom: 0;
+    box-shadow: 0 -6px 12px -8px rgb(15 23 42 / 0.25);
+}
+
+/*
+ * Home "Manufaktur": full-width fixed background. Only the background is fixed; the section and its cards
+ * stay in normal flow. Touch devices get the <img> layer moved by site-ui.js (initParallax) instead,
+ * because background-attachment: fixed is ignored or janky there (iOS Safari, most mobile browsers).
+ */
+.fixed-bg {
+    --parallax-overscan: 22%;
+}
+.fixed-bg__layer {
+    top: calc(var(--parallax-overscan) * -1);
+    bottom: calc(var(--parallax-overscan) * -1);
+    transform: translate3d(0, var(--parallax-shift, 0px), 0);
+    will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+    .fixed-bg {
+        background-image: url('/images/brand/manufaktur-mesin-1536.jpg');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+    .fixed-bg__layer {
+        display: none;
+    }
+}
+
+/*
+ * Home "Partner Kami" logo strip (site-ui.js → initLogoMarquee). Static layout = centred, wrapped row (no JS).
+ * .is-running: one long row moved with transform; the edges fade to transparent, so they blend into whatever
+ * background the section has. pan-y keeps vertical page scrolling on touch while horizontal drags move the strip.
+ */
+.logo-marquee__track {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1.5rem;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+.logo-marquee__item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+    .logo-marquee__item {
+        padding-inline: 2rem;
+    }
+}
+.logo-marquee.is-running {
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.logo-marquee.is-running.is-dragging {
+    cursor: grabbing;
+}
+.logo-marquee.is-running .logo-marquee__track {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    will-change: transform;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 500ms ease-out var(--reveal-delay, 0ms),
+        transform 500ms ease-out var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    details[open] > .dropdown-panel {
+        animation: none;
+    }
+    [data-parallax-cards] > * {
+        translate: none;
+    }
+    [data-tilt].is-tilting,
+    [data-tilt].is-tilting [data-tilt-depth] {
+        transform: none;
+        translate: none;
+        scale: none;
+    }
+    [data-tilt]::after {
+        display: none;
+    }
+    .fixed-bg {
+        background-attachment: scroll;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@theme {
+    /* Brand colours sampled from the PT Intan Sejati logo. */
+    --color-brand-navy: #31318a;
+    --color-brand-red: #e52329;
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
